@@ -54,11 +54,11 @@ For the first edition in August, we used a _Tally_ form to collect orders. I cre
 
 We looked at other services, including options for home cooks and platforms like _Zomato_, _Swiggy_ and _Air menus_. As we tried to figure them out, either the hassle felt like too much or the cost did. So I decided to use LLMs to build a simple system for _Sunday Table_, without all the features we did not need. It also gave me a chance to learn how to build and host a small application like this.
 
-All we needed was a form to collect orders and a backend where we could see everything along the way: the orders coming in, their status and the quantity Shaoni was making. For each edition, Shaoni gives me the list of what she is offering on the menu, and we track the rest through the system.
+All we needed was a form to collect orders and a backend where we could see the orders coming in, their status and the quantity Shaoni was making. For each edition, Shaoni gives me the list of what she is offering on the menu, and we track the rest through the system.
 
 ![](/images/uploads/20261129-222906.webp "The backend we use to keep track of orders for each edition.")
 
-Once the system was built, I gifted Shaoni the domain and surprised her by sending her a link to it. As the editions went by, I kept adding more things we needed (or wanted): a landing page, a feedback form and a menu page. _Sunday Table_ now had a place of its own on the web, with room for whatever Shaoni wanted to do next.
+Once the system was built, I gifted Shaoni the domain and surprised her by sending her a link to it. As the editions went by, I kept adding more things we needed (or wanted), including a landing page, a feedback form and a menu page. _Sunday Table_ now had a place of its own on the web, with room for whatever Shaoni wanted to do next.
 
 ## Shaoni loves me
 
