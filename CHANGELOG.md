@@ -6,6 +6,10 @@ Version bump policy and entry prefixes: see the [release skill](.claude/skills/r
 
 ## UNRELEASED
 
+---
+
+## 2026-12-02 (v4.7.1)
+
 - fix: printing a post with margin notes on a narrower window no longer leaves empty space on the right; the text uses the full page width.
 
 ---
