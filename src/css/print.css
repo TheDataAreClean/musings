@@ -119,6 +119,8 @@
   .doc-body p + .margin-note[hidden] + p { text-indent: 0; margin-top: 0; }
   .comment-rail,
   .comment-sheet { display: none !important; }
+  /* The notes print inline, so the width reserved for the rail on a narrow desk goes back to the text */
+  .comments-shift .app-canvas { padding-right: 0; }
   .margin-note { position: relative; page-break-inside: avoid; }
   .margin-note[data-c]::before {
     content: attr(data-c);
