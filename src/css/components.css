@@ -386,7 +386,9 @@
   text-decoration: none;
 }
 
-.post-list__title a:hover { text-decoration: underline; }
+@media (hover: hover) {
+  .post-list__title a:hover { text-decoration: underline; }
+}
 .post-list__title a:visited { color: var(--color-text); }
 
 .post-sigil {
@@ -418,7 +420,9 @@ a.post-tag:visited {
   margin-right: var(--space-2);
 }
 
-a.post-tag:hover { text-decoration: none; }
+@media (hover: hover) {
+  a.post-tag:hover { text-decoration: none; }
+}
 
 /* Inside prose, tags sit in a sentence, so punctuation follows them directly */
 .doc-body a.post-tag { margin-right: 0; }
@@ -445,7 +449,9 @@ a.post-tag:hover { text-decoration: none; }
   text-decoration: underline;
 }
 
-.archive__summary:hover { text-decoration: none; }
+@media (hover: hover) {
+  .archive__summary:hover { text-decoration: none; }
+}
 .archive__summary::-webkit-details-marker { display: none; }
 .archive__summary::before { content: "▸ "; }
 .archive__details[open] .archive__summary::before { content: "▾ "; }
@@ -475,7 +481,9 @@ a.post-tag:hover { text-decoration: none; }
   text-decoration: none;
 }
 
-.archive__entry-title:hover { text-decoration: underline; }
+@media (hover: hover) {
+  .archive__entry-title:hover { text-decoration: underline; }
+}
 
 .archive__entry-date {
   white-space: nowrap;
@@ -558,7 +566,9 @@ a.post-tag:hover { text-decoration: none; }
 }
 
 .post-nav a:visited { color: var(--color-visited); }
-.post-nav a:hover { text-decoration: none; }
+@media (hover: hover) {
+  .post-nav a:hover { text-decoration: none; }
+}
 
 /* --------------------------------------------------------------------------
    Post versions — the version line under the meta, its asterisk footnote,
