@@ -17,6 +17,7 @@ Operating manual for AI agents and contributors (Claude Code reads it through CL
 ## Before you push
 
 - Run `npm test` and `npm run build` on a clean tree. `prebuild` only writes files for a version bump, so `git status` should be clean after. The build must exit with zero errors and both `postbuild` checks (`check-site.js`, `check-readers.js`) passing
+- With the dev server running, `npm run check:a11y` finds no violations (CI can't run it)
 - Check browser console — no JS errors, no 404s
 - Test the golden path: home page loads → post opens → font/zoom dropdowns work → anchor links land below chrome
 

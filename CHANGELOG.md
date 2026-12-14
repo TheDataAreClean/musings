@@ -6,6 +6,7 @@ Version bump policy and entry prefixes: see the [release skill](.claude/skills/r
 
 ## UNRELEASED
 
+- change: `npm run check:a11y` scans five pages with axe at 1440 and 390 wide; it found and this fixes a home page and 404 with no `<h1>` (the site title is now the heading), tag links inside a paragraph told apart from the text by colour alone (now underlined), and code blocks a keyboard user couldn't scroll (they take focus)
 - change: hover styles apply only on devices that can hover (`@media (hover: hover)`), so a tap no longer leaves a menu or link looking hovered; the menu, dropdown and option hovers keep their look on desktop
 
 - docs: the working rules are in `AGENTS.md`, the cross-tool convention; `CLAUDE.md` imports it (`@AGENTS.md`) and holds only Claude-specific notes

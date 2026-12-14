@@ -13,6 +13,7 @@ All runnable commands. Source: `package.json`.
 | Build | `npm run build` |
 | Clean build output | `npm run clean` |
 | Run the unit tests | `npm test` |
+| Accessibility scan (axe, 5 pages at 1440 and 390; the dev server running; `CHROMIUM_PATH` if Playwright's browser isn't installed) | `npm run check:a11y` |
 | Generate every og:image | `npm run ogimages` |
 | Move posts that have a `moveTo` field | `npm run move` |
 | Save earlier versions of revised posts | `npm run versions` |

@@ -425,7 +425,7 @@ a.post-tag:visited {
 }
 
 /* Inside prose, tags sit in a sentence, so punctuation follows them directly */
-.doc-body a.post-tag { margin-right: 0; }
+.doc-body a.post-tag { margin-right: 0; text-decoration: underline; }
 
 /* --------------------------------------------------------------------------
    Archive
