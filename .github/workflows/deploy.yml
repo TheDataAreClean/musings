@@ -61,7 +61,7 @@ jobs:
       # Only a version bump changes files during the build now (a snapshot in
       # src/versions/ and versionDate on the post). Committed after the deploy,
       # so a push that loses a race with a CMS save never blocks publishing.
-      # Stage the whole tree (not just src/): see CLAUDE.md.
+      # Stage the whole tree (not just src/): see AGENTS.md.
       - name: Commit version snapshots
         run: |
           git config user.name "github-actions[bot]"

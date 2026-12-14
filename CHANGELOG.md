@@ -6,6 +6,7 @@ Version bump policy and entry prefixes: see the [release skill](.claude/skills/r
 
 ## UNRELEASED
 
+- docs: the working rules are in `AGENTS.md`, the cross-tool convention; `CLAUDE.md` imports it (`@AGENTS.md`) and holds only Claude-specific notes
 - docs: CLAUDE.md gains Quick facts and Standard sections to match the other sites; every tag now gets a GitHub release (`scripts/release-notes.sh` prints a version's block as its notes)
 
 ---
