@@ -1,6 +1,16 @@
 # CLAUDE.md — Musings
 
-Operating manual for Claude. Architecture lives in [APP.md](APP.md). Commands live in [COMMANDS.md](COMMANDS.md).
+Operating manual for Claude. Architecture: [APP.md](APP.md). Commands: [COMMANDS.md](COMMANDS.md). Releases and the full checklist: [the release skill](.claude/skills/release/SKILL.md).
+
+---
+
+## Quick facts
+
+- **Stack:** Eleventy 3 (Nunjucks, markdown-it), Sveltia CMS in `/admin/`, plain CSS and JS; Node 24 from `.nvmrc`
+- **Live:** https://musings.thedataareclean.com on GitHub Pages behind Cloudflare; `deploy.yml` builds and deploys on every push to `main`
+- **Local dev:** `npm run dev` → http://localhost:8081
+- **Content:** markdown in `src/ideas/`, `src/notes/`, `src/snaps/`; sections are listed once in `src/_data/site.json`
+- **Checks:** `check.yml` runs `npm test` and `npm run build` (with the site and reader checks) on every pull request
 
 ---
 
@@ -134,6 +144,15 @@ When changing **markdown rules, `htmlDiff`, `rssContent` or an editor component*
 
 ---
 
+## Standard
+
+This site follows the shared site standard (the `site-standard` skill: rule ids D, T, C, U, P, A, S, Q, R, V, B). Opt-outs:
+
+- **T2:** `doc-chrome.css` may hardcode hex colours (see Constraints).
+- **S1:** security headers can't be set on GitHub Pages; a Cloudflare response-header rule would do it.
+
+---
+
 ## Shipping a release
 
-Before pushing or cutting a release, use the `release` skill (`.claude/skills/release/SKILL.md`) — pre-push checklist, version-bump policy, tagging, and commit convention.
+Semver; every version gets an annotated tag and a GitHub release whose notes are its CHANGELOG block (`scripts/release-notes.sh X.Y.Z`). Before pushing or cutting a release, use the `release` skill (`.claude/skills/release/SKILL.md`): pre-push checklist, version-bump policy, tagging, and commit convention.

@@ -6,6 +6,8 @@ Version bump policy and entry prefixes: see the [release skill](.claude/skills/r
 
 ## UNRELEASED
 
+- docs: CLAUDE.md gains Quick facts and Standard sections to match the other sites; every tag now gets a GitHub release (`scripts/release-notes.sh` prints a version's block as its notes)
+
 ---
 
 ## 2026-12-02 (v4.7.1)
