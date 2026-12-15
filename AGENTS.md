@@ -147,7 +147,7 @@ When changing **markdown rules, `htmlDiff`, `rssContent` or an editor component*
 
 ## Standard
 
-This site follows the shared site standard (the `site-standard` skill: rule ids D, T, C, U, P, A, S, Q, R, V, B). Opt-outs:
+This site follows the shared site standard (the `site-standard` skill: rule ids D, T, C, U, P, A, S, Q, R, V, B, Y). Opt-outs:
 
 - **T2:** `doc-chrome.css` may hardcode hex colours (see Constraints).
 - **S1:** security headers can't be set on GitHub Pages; a Cloudflare response-header rule would do it.
