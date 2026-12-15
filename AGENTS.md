@@ -156,6 +156,6 @@ This site follows the shared site standard (the `site-standard` skill: rule ids 
 
 ## Shipping a release
 
-Semver; every version gets an annotated tag and a GitHub release whose notes are its CHANGELOG block (`scripts/release-notes.sh X.Y.Z`). Before pushing or cutting a release, use the `release` skill (`.claude/skills/release/SKILL.md`): pre-push checklist, version-bump policy, tagging, and commit convention.
+Semver; every version gets an annotated tag; only a **major** version (`vX.0.0`) also gets a GitHub release, whose notes are its CHANGELOG block; minor and patch versions are tags only (`scripts/release-notes.sh X.0.0`). Before pushing or cutting a release, use the `release` skill (`.claude/skills/release/SKILL.md`): pre-push checklist, version-bump policy, tagging, and commit convention.
 
 **Branches and PRs (V6):** a branch is `type/area-what`, lowercase with hyphens (`feat/series-picker`, `fix/menu-overlap`, `chore/standard-rollout`), with `type` one of `feat` `fix` `docs` `chore` `perf` `a11y` `refactor` `release`. One PR, one purpose; the PR title is `Type: what changed`. Delete the branch after merge.

@@ -21,7 +21,7 @@ All runnable commands. Source: `package.json`.
 | …and record today's URLs as the ones that must keep working | `node scripts/check-site.js --update-urls` |
 | Check how posts read in reader apps (runs after every build) | `npm run check:readers` |
 | …and list the expected gaps too | `npm run check:readers -- --verbose` |
-| Print a version's CHANGELOG block (GitHub release notes) | `scripts/release-notes.sh X.Y.Z` |
+| Print a version's CHANGELOG block (a major's GitHub release notes) | `scripts/release-notes.sh X.Y.Z` |
 | Check vulnerabilities | `npm audit` |
 | List available updates | `npm outdated` |
 

@@ -46,7 +46,7 @@ git tag -a vX.Y.Z <merge-sha> -m "vX.Y.Z"
 git push origin vX.Y.Z
 ```
 
-Every tag gets a GitHub release titled `vX.Y.Z`, with the CHANGELOG block as its notes, newest marked latest:
+Only a major (`vX.0.0`) also gets a GitHub release, titled `vX.0.0`, with the CHANGELOG block as its notes, newest marked latest. Minor and patch versions are tags only:
 
 ```sh
 gh release create vX.Y.Z --title vX.Y.Z --notes-file <(scripts/release-notes.sh X.Y.Z) --latest
@@ -54,7 +54,7 @@ gh release create vX.Y.Z --title vX.Y.Z --notes-file <(scripts/release-notes.sh 
 gh release edit vX.Y.Z --notes-file <(scripts/release-notes.sh X.Y.Z)
 ```
 
-The sandbox can't push tags: Claude gives cube the tag and release commands with the merge SHA filled in. Never tag a branch commit; never move or reuse a tag.
+The sandbox can't push tags: Claude gives cube the tag command (and the release command, for a major) with the merge SHA filled in. Never tag a branch commit; never move or reuse a tag.
 
 | Part | When to increment |
 |---|---|
