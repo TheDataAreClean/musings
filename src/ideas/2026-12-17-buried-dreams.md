@@ -46,7 +46,7 @@ versionNote: ''
 
 ## List five things you enjoy doing
 
-- **Reading\***. Will always be on the top of all my lists.
+- **Reading**. Will always be on the top of all my lists.
 - **Cycling**. This is how I explored most of Bangalore, and some other cities. 10/10 would recommend.
 - **Doodling**. I am an expert and drawing hair, and suck and figuring out faces.
 - **Photographing**. Just hover around, observe my surroundings, conversations and capturing the small [details](https://photos.thedataareclean.com/).
