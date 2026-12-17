@@ -13,6 +13,7 @@ All runnable commands. Source: `package.json`.
 | Build | `npm run build` |
 | Clean build output | `npm run clean` |
 | Run the unit tests | `npm test` |
+| Accessibility scan (axe, 5 pages at 1440 and 390; the dev server running; `CHROMIUM_PATH` if Playwright's browser isn't installed) | `npm run check:a11y` |
 | Generate every og:image | `npm run ogimages` |
 | Move posts that have a `moveTo` field | `npm run move` |
 | Save earlier versions of revised posts | `npm run versions` |
@@ -20,6 +21,7 @@ All runnable commands. Source: `package.json`.
 | …and record today's URLs as the ones that must keep working | `node scripts/check-site.js --update-urls` |
 | Check how posts read in reader apps (runs after every build) | `npm run check:readers` |
 | …and list the expected gaps too | `npm run check:readers -- --verbose` |
+| Print a version's CHANGELOG block (a major's GitHub release notes) | `scripts/release-notes.sh X.Y.Z` |
 | Check vulnerabilities | `npm audit` |
 | List available updates | `npm outdated` |
 
@@ -36,7 +38,7 @@ npm version patch --no-git-tag-version
 
 # After the PR merges, on cube's Mac:
 git checkout main && git pull
-git tag -a vX.Y.Z -m "Brief description"
+git tag -a vX.Y.Z <merge-sha> -m "vX.Y.Z"
 git push origin vX.Y.Z
 ```
 

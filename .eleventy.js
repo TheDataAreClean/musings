@@ -200,6 +200,10 @@ module.exports = function (eleventyConfig) {
     }
   });
 
+  // A code block can scroll sideways; keyboard users need to be able to focus it to scroll it
+  const fence = md.renderer.rules.fence;
+  md.renderer.rules.fence = (...args) => fence(...args).replace(/^<pre/, '<pre tabindex="0"');
+
   eleventyConfig.setLibrary("md", md);
 
   // Passthrough copies
