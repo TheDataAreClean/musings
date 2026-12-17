@@ -63,4 +63,5 @@ versionNote: ''
 ***
 
 > _"As recovering creatives, we often have to excavate our own pasts for the shards of buried dreams and delights. Do a little digging, please Be fast and frivolous. This is an exercise in spontaneity, so be sure to write your answers out quickly. Speed kills the Censor."_
+>
 > – Prompt from Week 1 of _[The Artist’s Way](https://en.wikipedia.org/wiki/The_Artist%27s_Way)_ by Julia Cameron
