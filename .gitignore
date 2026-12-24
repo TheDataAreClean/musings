@@ -4,3 +4,10 @@ node_modules/
 *.log
 .obsidian/
 images/og/
+
+# secrets (site standard S2)
+.env
+.env.*
+!.env.example
+.dev.vars*
+.wrangler/

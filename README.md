@@ -52,4 +52,5 @@ test/             Unit tests (npm test) and urls.txt, the URLs that must keep wo
 | [COMMANDS.md](COMMANDS.md) | All commands, copy-paste ready |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 | [FUTURE.md](FUTURE.md) | Ideas backlog |
-| [CLAUDE.md](CLAUDE.md) | Working instructions for Claude |
+| [AGENTS.md](AGENTS.md) | Rules, traps and checklists for AI agents and contributors |
+| [CLAUDE.md](CLAUDE.md) | Imports AGENTS.md; Claude-specific notes |

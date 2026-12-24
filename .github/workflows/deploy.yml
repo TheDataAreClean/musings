@@ -45,6 +45,7 @@ jobs:
           key: eleventy-img-${{ hashFiles('images/uploads/**', '.eleventy.js') }}
           restore-keys: eleventy-img-
       - run: npm ci
+      - run: npm test
       - run: npm run build
       # The artifact name carries the attempt number: re-running a failed
       # deploy otherwise finds attempt 1's artifact too and fails with
@@ -74,7 +75,7 @@ jobs:
       # Only a version bump changes files during the build now (a snapshot in
       # src/versions/ and versionDate on the post). Committed after the deploy,
       # so a push that loses a race with a CMS save never blocks publishing.
-      # Stage the whole tree (not just src/): see CLAUDE.md.
+      # Stage the whole tree (not just src/): see AGENTS.md.
       - name: Commit version snapshots
         run: |
           git config user.name "github-actions[bot]"
@@ -85,3 +86,12 @@ jobs:
             git pull --rebase origin main
             git push
           fi
+      # Site standard Y3: the deploy isn't done until the live home page answers.
+      # Last, so a slow or unreachable site never stops the snapshot commit.
+      - name: Check the live site
+        run: |
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://musings.thedataareclean.com/) && [ "$code" = 200 ] && exit 0
+            echo "attempt $i: HTTP $code"; sleep 10
+          done
+          exit 1

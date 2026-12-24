@@ -42,11 +42,20 @@ Bump `package.json` and move the CHANGELOG entries inside the change's own PR. T
 
 ```sh
 git checkout main && git pull
-git tag -a vX.Y.Z -m "Brief description"
+git tag -a vX.Y.Z <merge-sha> -m "vX.Y.Z"
 git push origin vX.Y.Z
 ```
 
-GitHub Releases are made for major versions only (`gh release create vX.0.0`).
+Only a major (`vX.0.0`) also gets a GitHub release, titled `vX.0.0`, with the CHANGELOG block as its notes, newest marked latest. Minor and patch versions are tags only:
+
+```sh
+# majors only (vX.0.0):
+gh release create vX.0.0 --title vX.0.0 --notes-file <(scripts/release-notes.sh X.0.0) --latest
+# fix an existing release's notes:
+gh release edit vX.0.0 --notes-file <(scripts/release-notes.sh X.0.0)
+```
+
+The sandbox can't push tags: Claude gives cube the tag command (and the release command, for a major) with the merge SHA filled in. Never tag a branch commit; never move or reuse a tag.
 
 | Part | When to increment |
 |---|---|

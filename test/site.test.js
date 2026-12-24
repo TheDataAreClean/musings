@@ -49,6 +49,10 @@ test("a line break inside a quote is kept; elsewhere it is a space", () => {
 });
 
 // ---- changes page diff -----------------------------------------------------
+test("a code block can be focused, so a keyboard user can scroll it", () => {
+  assert.match(md.render("```\ncode\n```"), /^<pre tabindex="0"><code>/);
+});
+
 test("htmlDiff marks added and removed words", () => {
   const out = filters.htmlDiff("<p>The quick fox</p>", "<p>The slow fox</p>");
   assert.match(out, /<del>quick<\/del>/);
