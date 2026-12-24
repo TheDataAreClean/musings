@@ -150,6 +150,7 @@ When changing **markdown rules, `htmlDiff`, `rssContent` or an editor component*
 This site follows the shared site standard (the `site-standard` skill: rule ids D, T, C, U, P, A, S, Q, R, V, B, Y). Opt-outs:
 
 - **T2:** `doc-chrome.css` may hardcode hex colours (see Constraints).
+- **S4:** no `npm audit` gate in CI: the high advisories in `domutils` (through Eleventy and the article extractor) have no fix, and only parse this site's own content at build time.
 - **S1:** security headers can't be set on GitHub Pages; a Cloudflare response-header rule would do it.
 
 ---
