@@ -8,6 +8,12 @@ Version bump policy and entry prefixes: see the [release skill](.claude/skills/r
 
 ---
 
+## 2027-01-01 (v4.7.5)
+
+- fix: a margin note now highlights a phrase that runs across a link or italics, instead of marking the whole block
+
+---
+
 ## 2027-01-01 (v4.7.4)
 
 - fix: the CMS no longer shows a quote and the paragraph after it as a "Quote with source" form with raw markdown in it; that insert-menu item is gone, and an image followed by a paragraph with two italic phrases is no longer read as a captioned image
