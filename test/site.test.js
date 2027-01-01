@@ -111,7 +111,6 @@ test("every insert-menu block reopens into its form", () => {
     "footnote-marker": [{ name: "src" }],
     "footnote-text": [{ name: "src", text: "Where it came from" }],
     "captioned-image": [{ src: "/images/uploads/a.webp", alt: "Alt", caption: "A caption" }],
-    "quote-source": [{ quote: "Line one\nLine two", source: "Someone, 2026" }],
   };
   assert.deepEqual(Object.keys(components).sort(), Object.keys(samples).sort(), "a new component needs a sample here");
   for (const [id, cases] of Object.entries(samples)) {
@@ -130,6 +129,14 @@ test("no insert-menu preview starts with a tag, so pasted text isn't turned into
   const CMS = { registerEditorComponent: (c) => components.push(c) };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../src/admin/editor-components.js"), "utf8"), { CMS });
   for (const c of components) assert.doesNotMatch(c.toPreview({}).trim(), /^<[a-z]/i, c.id);
+});
+
+test("the insert menu leaves ordinary writing alone", () => {
+  const components = [];
+  const CMS = { registerEditorComponent: (c) => components.push(c) };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../src/admin/editor-components.js"), "utf8"), { CMS });
+  const writing = ["> A question?\n\nMy answer.", "> A line.\n\n**Bold** start.", "![a](/b.webp)\n\n_One_ and _two_"];
+  for (const text of writing) for (const c of components) assert.doesNotMatch(text, c.pattern, c.id);
 });
 
 // ---- scripts/move-posts.js -------------------------------------------------
