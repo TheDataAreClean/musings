@@ -125,6 +125,13 @@ test("every insert-menu block reopens into its form", () => {
   }
 });
 
+test("no insert-menu preview starts with a tag, so pasted text isn't turned into forms", () => {
+  const components = [];
+  const CMS = { registerEditorComponent: (c) => components.push(c) };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../src/admin/editor-components.js"), "utf8"), { CMS });
+  for (const c of components) assert.doesNotMatch(c.toPreview({}).trim(), /^<[a-z]/i, c.id);
+});
+
 // ---- scripts/move-posts.js -------------------------------------------------
 test("move-posts reads the moveTo field and ignores blanks", () => {
   const { requestedSection, withoutMoveTo } = require("../scripts/move-posts.js");

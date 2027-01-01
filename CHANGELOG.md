@@ -8,6 +8,12 @@ Version bump policy and entry prefixes: see the [release skill](.claude/skills/r
 
 ---
 
+## 2027-01-01 (v4.7.3)
+
+- fix: pasting formatted text into the CMS body editor no longer turns paragraphs, quotes and images into empty insert-menu forms; the body hint says to paste Markdown source in Edit in Markdown
+
+---
+
 ## 2026-12-24 (v4.7.2)
 
 Site standard rollout: accessibility fixes, hover rules and checks around the deploy.

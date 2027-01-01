@@ -12,7 +12,21 @@
   var CAPTIONED = /^!\[([^\]]*)\]\(([^)\s]+)\)\n\n_(.+)_$/m;
   var QUOTE = /^((?:>.*\n)+)\n([^>\n].*)$/m;
 
-  CMS.registerEditorComponent({
+  // Sveltia takes the first tag of a preview (`<p>`, `<blockquote>`) to mean
+  // "turn every such element in pasted text into this component", which pastes
+  // a document as a stack of empty forms. A preview that doesn't start with `<`
+  // opts out. The marker is inline, where a comment would start a markdown HTML
+  // block, so it gets a zero-width space instead.
+  function register(component) {
+    var preview = component.toPreview;
+    var prefix = component.pattern.multiline ? '<!---->' : '\u200B';
+    component.toPreview = function (v) {
+      return prefix + preview(v);
+    };
+    CMS.registerEditorComponent(component);
+  }
+
+  register({
     id: 'marginnote',
     label: 'Margin note',
     fields: [
@@ -33,7 +47,7 @@
     },
   });
 
-  CMS.registerEditorComponent({
+  register({
     id: 'callout',
     label: 'Callout',
     fields: [
@@ -52,7 +66,7 @@
     },
   });
 
-  CMS.registerEditorComponent({
+  register({
     id: 'pagebreak',
     label: 'Page break',
     fields: [],
@@ -71,7 +85,7 @@
   // A footnote is two pieces: the marker in the text and the note itself, which
   // goes on its own line at the end of the post. Use the same name for both.
   // Numbers are assigned on the page, so the names can be anything.
-  CMS.registerEditorComponent({
+  register({
     id: 'footnote-marker',
     label: 'Footnote marker',
     fields: [{ name: 'name', label: 'Name', widget: 'string', hint: 'e.g. 1 or source. The footnote text below uses the same name.' }],
@@ -87,7 +101,7 @@
     },
   });
 
-  CMS.registerEditorComponent({
+  register({
     id: 'footnote-text',
     label: 'Footnote text',
     fields: [
@@ -107,7 +121,7 @@
   });
 
   // The site has no caption block: a caption is an italic paragraph under the image.
-  CMS.registerEditorComponent({
+  register({
     id: 'captioned-image',
     label: 'Image with caption',
     fields: [
@@ -128,7 +142,7 @@
   });
 
   // A quote with its source on the line after, as on /reference/.
-  CMS.registerEditorComponent({
+  register({
     id: 'quote-source',
     label: 'Quote with source',
     fields: [
