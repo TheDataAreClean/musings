@@ -169,11 +169,11 @@ A warning callout, written the same way with "warning". Use this for things the 
 
 A margin note is shown as a comment on the desk beside the page, level with the words it is about. On a narrow screen the same note opens from the bottom when you tap the highlighted text. Without JavaScript, in print and in feed readers it is an ordinary boxed paragraph in the flow of the text; in print it is numbered to match the highlighted words.
 
-Write it directly after the paragraph it belongs to: {% raw %}`{% marginnote "the words" %}`{% endraw %} ... {% raw %}`{% endmarginnote %}`{% endraw %}. A second argument dates the note, as in {% raw %}`{% marginnote "the words", "2026-03-01" %}`{% endraw %}; without one it takes the post's date. Markdown works inside a note.
-
 {% marginnote "level with the words it is about" %}
 This one names its phrase, so only those words are highlighted.
 {% endmarginnote %}
+
+Write it directly after the paragraph it belongs to: {% raw %}`{% marginnote "the words" %}`{% endraw %} ... {% raw %}`{% endmarginnote %}`{% endraw %}. A second argument dates the note, as in {% raw %}`{% marginnote "the words", "2026-03-01" %}`{% endraw %}; without one it takes the post's date. Markdown works inside a note.
 
 The paragraph that hosts a margin note should be self-contained, readable without the note. The note adds, it does not complete. This is the difference between a margin note and a footnote: margin notes are optional; footnotes are referenced.[^1]
 

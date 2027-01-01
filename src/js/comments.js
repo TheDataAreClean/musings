@@ -26,21 +26,41 @@
     return s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
   }
 
-  // Wrap the first occurrence of `phrase` inside `block` in a <mark>.
+  // Wrap the first occurrence of `phrase` inside `block` in a <mark>. The phrase
+  // may run across a link or emphasis, so it is matched against the block's
+  // whole text, not one text node at a time.
   function wrapPhrase(block, phrase, mark) {
-    var want = norm(phrase);
     var walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
-    var node;
+    var nodes = [], text = '', node;
     while ((node = walker.nextNode())) {
-      var i = norm(node.nodeValue).indexOf(want);
-      if (i < 0) continue;
-      var range = document.createRange();
-      range.setStart(node, i);
-      range.setEnd(node, i + want.length);
-      range.surroundContents(mark);
-      return true;
+      if (node.parentNode.closest('.comment-badge')) continue; // an earlier note's number
+      nodes.push({ node: node, at: text.length });
+      text += node.nodeValue;
     }
-    return false;
+    var want = norm(phrase);
+    var i = norm(text).indexOf(want);
+    if (i < 0) return false;
+    var start = nodes.filter(function (n) { return n.at <= i; }).pop();
+    var end = nodes.filter(function (n) { return n.at < i + want.length; }).pop();
+    var range = document.createRange();
+    range.setStart(start.node, i - start.at);
+    range.setEnd(end.node, i + want.length - end.at);
+    // A phrase that starts or ends part-way into a link takes the whole link:
+    // a <mark> can't straddle an element's edge.
+    var common = range.commonAncestorContainer;
+    if (common.nodeType === 3) common = common.parentNode;
+    var el = start.node;
+    if (el.parentNode !== common) {
+      while (el.parentNode !== common) el = el.parentNode;
+      range.setStartBefore(el);
+    }
+    el = end.node;
+    if (el.parentNode !== common) {
+      while (el.parentNode !== common) el = el.parentNode;
+      range.setEndAfter(el);
+    }
+    range.surroundContents(mark);
+    return true;
   }
 
   function neighbours(aside, dir) {
@@ -100,7 +120,8 @@
     var el = found.el;
 
     el.setAttribute('data-c', id);
-    if (found.phrase) el.tabIndex = 0;
+    // A mark around a link is no control itself: the link and the badge are.
+    if (found.phrase) { if (!el.querySelector('a')) el.tabIndex = 0; }
     else el.classList.add('comment-target');
 
     var badge = document.createElement('button');
@@ -188,7 +209,7 @@
         el.setAttribute('aria-describedby', c.card.id);
       } else {
         el.removeAttribute('aria-describedby');
-        if (c.phrase) {
+        if (c.phrase && !el.querySelector('a')) {
           el.setAttribute('role', 'button');
           el.setAttribute('aria-label', c.label);
         }
