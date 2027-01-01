@@ -9,8 +9,7 @@
   var BREAK = /^\{% pagebreak %\}$/m;
   var REF = /\[\^([^\]\s]+)\](?!:)/;
   var DEF = /^\[\^([^\]\s]+)\]: (.+)$/m;
-  var CAPTIONED = /^!\[([^\]]*)\]\(([^)\s]+)\)\n\n_(.+)_$/m;
-  var QUOTE = /^((?:>.*\n)+)\n([^>\n].*)$/m;
+  var CAPTIONED = /^!\[([^\]]*)\]\(([^)\s]+)\)\n\n_([^_\n]+)_$/m;
 
   // Sveltia takes the first tag of a preview (`<p>`, `<blockquote>`) to mean
   // "turn every such element in pasted text into this component", which pastes
@@ -138,30 +137,6 @@
     },
     toPreview: function (v) {
       return '<img src="' + (v.src || '') + '" alt="' + (v.alt || '') + '"><p><em>' + (v.caption || '') + '</em></p>';
-    },
-  });
-
-  // A quote with its source on the line after, as on /reference/.
-  register({
-    id: 'quote-source',
-    label: 'Quote with source',
-    fields: [
-      { name: 'quote', label: 'Quote', widget: 'text' },
-      { name: 'source', label: 'Source', widget: 'string', hint: 'Author, title, year. Shown as a plain line under the quote.' },
-    ],
-    pattern: QUOTE,
-    fromBlock: function (m) {
-      return {
-        quote: m[1].replace(/\n$/, '').split('\n').map(function (l) { return l.replace(/^> ?/, ''); }).join('\n'),
-        source: m[2],
-      };
-    },
-    toBlock: function (v) {
-      var lines = (v.quote || '').split('\n').map(function (l) { return l ? '> ' + l : '>'; });
-      return lines.join('\n') + '\n\n' + (v.source || '');
-    },
-    toPreview: function (v) {
-      return '<blockquote>' + (v.quote || '') + '</blockquote><p>' + (v.source || '') + '</p>';
     },
   });
 })();

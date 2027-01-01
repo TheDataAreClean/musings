@@ -8,6 +8,12 @@ Version bump policy and entry prefixes: see the [release skill](.claude/skills/r
 
 ---
 
+## 2027-01-01 (v4.7.4)
+
+- fix: the CMS no longer shows a quote and the paragraph after it as a "Quote with source" form with raw markdown in it; that insert-menu item is gone, and an image followed by a paragraph with two italic phrases is no longer read as a captioned image
+
+---
+
 ## 2027-01-01 (v4.7.3)
 
 - fix: pasting formatted text into the CMS body editor no longer turns paragraphs, quotes and images into empty insert-menu forms; the body hint says to paste Markdown source in Edit in Markdown

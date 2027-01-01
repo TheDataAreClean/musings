@@ -10,7 +10,7 @@ hidePostNav: true
 
 This document shows every formatting element this site can render, and how to write each one. It is a reference and a test. The content is real where it can be; instrumental where it must be. How these elements look, down to the fonts, colours and spacing, is on the [style](/style/) page.
 
-In the CMS, the insert menu in the body editor writes the shortcodes and conventions below for you: margin note, callout, page break, footnote marker and text, image with caption, and quote with source. Everything it writes can also be typed by hand.
+In the CMS, the insert menu in the body editor writes the shortcodes and conventions below for you: margin note, callout, page break, footnote marker and text, and image with caption. Everything it writes can also be typed by hand.
 
 ## Inline text
 
@@ -86,7 +86,7 @@ Line breaks inside a quote are kept, so verse can be set line by line:
 
 William Shakespeare, Sonnet 18, 1609.
 
-The insert menu's quote with source writes a quote followed by the source on its own line.
+In the CMS, use the quote button, then write the source as the next paragraph.
 
 ***
 
